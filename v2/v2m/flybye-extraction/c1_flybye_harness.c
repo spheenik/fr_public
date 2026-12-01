@@ -89,6 +89,7 @@ int main(int argc, char **argv)
     // OpenV2M(v2m) -- call convention-agnostic: save esp to a memory slot and
     // restore after, so cdecl (ret 0) or stdcall (ret 8) both balance. Push a
     // spare 2nd arg in case it is ret 8.
+    oracle_load_host_cw(0x1e3f, "c1fb");  // flybye: PC53, round-to-zero
     fprintf(stderr, "[c1fb] OpenV2M(0x%x)...\n", VA_V2M);
     uint32_t esp_save = 0;
     __asm__ volatile (

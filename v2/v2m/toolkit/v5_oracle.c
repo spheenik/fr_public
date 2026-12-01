@@ -11,6 +11,9 @@
 typedef uint8_t u8; typedef uint32_t u32; typedef int32_t s32; typedef uint64_t u64;
 
 #define IMG_BASE 0x400000u
+#ifndef HOST_CW
+#define HOST_CW 0x037fu   // default = Linux/PC64 (no demo CW known for fr024/fr029); pass -DHOST_CW=0x143f for kkrieger
+#endif
 #ifndef IMG_SIZE
 #define IMG_SIZE 0x800000u
 #endif
@@ -192,6 +195,7 @@ int main(int argc,char**argv){
         base.timediv,base.maxtime,base.gdnum,(void*)base.patchmap,(void*)base.globals,g_spsize);
     int active=0; for(int ch=0;ch<16;ch++) if(base.chan[ch].notenum) active++;
     fprintf(stderr,"[orc] active channels=%d\n",active);
+    oracle_load_host_cw(HOST_CW, "orc");  // demo loads its CW before SetGlobals (kkrieger: 0x143f, set via -DHOST_CW)
     ssReset();
     state.cursmpl=state.smpldelta=0; state.running=1; state.silent=0;
 

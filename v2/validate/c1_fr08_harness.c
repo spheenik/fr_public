@@ -114,6 +114,7 @@ int main(int argc, char **argv)
     // 4) OpenV2M(v2m_ptr, arg2) -- STDCALL, 2 args (ends `ret 0x8`); the demo
     //    passes ([0x594328]=0) as arg2. Called via inline asm so the 2-arg
     //    stdcall stack discipline is exact (callee cleans via ret 8).
+    oracle_load_host_cw(0x007f, "c1");  // fr08: D3D8 default PC24/nearest
     fprintf(stderr, "[c1] calling OpenV2M(0x%x, 0)...\n", VA_V2M_DATA);
     if (getenv("C1_BRK")) __asm__ volatile ("int3");  // debug trap (region mapped)
     // OpenV2M saves/restores only edi+ebx (not esi/ebp); mark esi clobbered so

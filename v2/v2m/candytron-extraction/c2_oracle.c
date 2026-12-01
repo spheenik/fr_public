@@ -171,6 +171,7 @@ int main(int argc,char**argv){
     fprintf(stderr,"[c2] speech texts[0..5]: ");
     for(int i=0;i<6;i++){ const char*s=base.speechptrs[i]; fprintf(stderr,"[%d]=\"%.12s\" ",i,s?s:"(null)"); }
     fprintf(stderr,"\n");
+    oracle_load_host_cw(0x143f, "c2");  // candytron: PC24, round-down
     ssReset();
     state.cursmpl=state.smpldelta=0; state.running=1; state.silent=0; // silent=0 to actually play
 

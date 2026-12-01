@@ -141,6 +141,21 @@ static int oracle_write_f32(const char *path, const float *buf, size_t frames)
 // ---------------------------------------------------------------------------
 
 // --- typed live reads of the running image at a virtual address -------------
+// Host x87 control word. The demo loads its own CW before synthSetGlobals/
+// synthInit (set-time code inherits the caller's CW; render/ProcessMIDI set
+// PC24-nearest themselves and restore it). Linux defaults to 0x037f (PC64),
+// which differs from every real demo. Call once before the first call into
+// the image. Override with env V2_HOST_CW (hex, e.g. 0x037f for the old
+// behaviour). Per-demo values and evidence: v2redux docs/ACCURACY.md,
+// "Host control word at setup time".
+static inline void oracle_load_host_cw(uint16_t demo_default, const char *tag) {
+    uint16_t cw = demo_default;
+    const char *e = getenv("V2_HOST_CW");
+    if (e && *e) cw = (uint16_t)strtoul(e, NULL, 16);
+    __asm__ volatile ("fldcw %0" : : "m"(cw));
+    fprintf(stderr, "[%s] host x87 CW = 0x%04x%s\n", tag, cw, e && *e ? " (V2_HOST_CW)" : "");
+}
+
 static inline uint32_t oracle_u32(uint32_t va) { return *(volatile uint32_t *)(uintptr_t)va; }
 static inline int32_t  oracle_i32(uint32_t va) { return *(volatile int32_t  *)(uintptr_t)va; }
 static inline float    oracle_f32_at(uint32_t va) { return *(volatile float *)(uintptr_t)va; }

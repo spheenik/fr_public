@@ -68,7 +68,8 @@ gcc -m32 -no-pie -O0 ../toolkit/v5_oracle.c -I../toolkit -o oracle \
   -DORACLE_IMG_BASE=0x7c0000u -DIMG_SIZE=0xd87000 \
   -DVA_INIT=0x809e2e -DVA_GLOB=0x80a530 -DVA_MIDI=0x80a222 -DVA_REND=0x809f08 \
   -DRDTSC0=0x8082ae -DRDTSC1=0x808966 -DVA_LYRICS=0x80742f \
-  -DKK_VOICEBASE=0x8c6e5c -DKK_CHANMAP=0x8c4f58 -DKK_RONAN_JNE=0x80a0fb
+  -DKK_VOICEBASE=0x8c6e5c -DKK_CHANMAP=0x8c4f58 -DKK_RONAN_JNE=0x80a0fb \
+  -DHOST_CW=0x143f   # demo x87 CW (PC24, round-down); drop for the old PC64 behaviour
 ./oracle unpacked_fixed.bin ../embedded/kkrieger.v2m orc.f32 30
 ```
 

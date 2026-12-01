@@ -76,6 +76,7 @@ int main(int argc, char **argv)
     // Open+Play(v2m, samplerate) -- convention-agnostic: save esp and restore
     // after, so the ret 8 (or any other) balances regardless. stdcall arg order:
     // push samplerate (arg2) then v2m (arg1); the callee reads [esp+4]=v2m.
+    oracle_load_host_cw(0x007f, "c1019");  // fr019: PC24/nearest
     fprintf(stderr, "[c1019] OpenPlay(0x%x, %u)...\n", VA_V2M, SAMPLE_RATE);
     uint32_t esp_save = 0;
     __asm__ volatile (

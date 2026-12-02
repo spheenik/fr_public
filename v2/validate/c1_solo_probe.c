@@ -30,7 +30,7 @@
 // shared signal-chain tap table (open/reset/dump lifecycle); this harness keeps
 // its own mmap/segv/rdtsc scaffold, so only the tap helpers are used from here.
 #define ORACLE_IMG_SIZE IMG_SIZE
-#include "../v2m/toolkit/oracle.h"
+#include "oracle.h"   /* v2redux/oracle/oracle.h: build with -I <v2redux>/oracle */
 
 #define VA_V2M_DATA  0x415637u
 #define VA_OPEN_V2M  0x4099e3u

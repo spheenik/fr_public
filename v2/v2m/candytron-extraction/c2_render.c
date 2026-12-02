@@ -20,7 +20,7 @@
 
 // shared native oracle scaffold (mmap@0x400000 + fault reporter + rdtsc-pin + f32)
 #define ORACLE_IMG_SIZE IMG_SIZE
-#include "../toolkit/oracle.h"
+#include "oracle.h"   /* v2redux/oracle/oracle.h: build with -I <v2redux>/oracle */
 
 #define VA_V2M       0x424c00u
 #define VA_G_V2M     0xeba344u

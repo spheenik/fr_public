@@ -22,7 +22,7 @@ always the song carved from the demo binary, never a converted copy. The former
    candytron-extraction/                demo-specific RE scratch scripts
         │  shared offline tooling (no per-demo copies)
         ▼
- toolkit/                             the `era` CLI + oracle.h scaffold used by ALL
+ toolkit/  (MOVED to v2redux oracle/)  the `era` CLI + oracle.h scaffold used by ALL
                                         extraction dirs (detect/unpack/carve/assay/
                                         disasm/tap/compare; the native render
                                         scaffold + live/signal-chain taps). See its
@@ -52,7 +52,7 @@ always the song carved from the demo binary, never a converted copy. The former
 | stage | fr-08 artifact |
 | --- | --- |
 | extraction | `fr08-extraction/` (binary, RE scripts, docs) + raw carve `fr08.v2m` |
-| tooling | `toolkit/era` (unpack/carve/assay) + `toolkit/oracle.h` |
+| tooling | moved to v2redux `oracle/` (`oracle/depack/era`, `oracle/oracle.h`, harnesses); see `toolkit/README.md` |
 | oracle lab | `../validate/c1_fr08_harness.c`, `../validate/c1_solo_probe.c` |
 
 `flybye-extraction/` is the most self-contained (its carved `flybye_embedded.v2m` /

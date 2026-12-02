@@ -14,7 +14,7 @@ typedef uint8_t u8; typedef uint32_t u32; typedef int32_t s32; typedef uint64_t 
 
 // shared native oracle scaffold (mmap@0x400000 + fault reporter + rdtsc-pin + f32)
 #define ORACLE_IMG_SIZE IMG_SIZE
-#include "../toolkit/oracle.h"
+#include "oracle.h"   /* v2redux/oracle/oracle.h: build with -I <v2redux>/oracle */
 
 static const u32 RDTSC_SITES[] = { 0x41dca8u, 0x41e32du };
 #define IAT_ALLOC 0x42003cu
